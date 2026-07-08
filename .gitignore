@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# 推論ロジック本体・モデルファイル（ダミー実装 detection.example.py / classify.example.py はGit管理下）
+backend/app/inference/detection.py
+backend/app/inference/classify.py
+backend/app/inference/models/
+
+# DBファイル本体（ディレクトリは.gitkeepで保持）
+backend/data/*.db
+
+# ストレージディレクトリ
+/annotation/
+
+# Claude Code関連
+.claude/
+/documents/
+CLAUDE.md
+
+# OS / Editor
+.DS_Store
+
+# 個人作業メモ
+_memo.md

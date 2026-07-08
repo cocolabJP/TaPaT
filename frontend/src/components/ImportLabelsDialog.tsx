@@ -1,0 +1,131 @@
+import { useState } from 'react'
+
+import { DETERIORATION_META, TYPE_META } from '../lib/labels'
+import type { LabelImportResult, LabelKind } from '../types/project'
+
+type Props = {
+  isImporting: boolean
+  result: LabelImportResult | null
+  errorMessage: string | null
+  onImport: (labelKind: LabelKind) => void
+  onClose: () => void
+}
+
+const KIND_OPTIONS: { kind: LabelKind; title: string; description: string; colors: string[] }[] = [
+  {
+    kind: 'block_type',
+    title: '種別ラベル',
+    description: 'クラス番号を 0=guiding, 1=warning として読み込む（劣化は「正常」で初期化）',
+    colors: Object.values(TYPE_META).map((meta) => meta.color),
+  },
+  {
+    kind: 'deterioration',
+    title: '劣化ラベル',
+    description:
+      'クラス番号を 0=cracked〜5=worn-out として読み込む（種別は guiding で初期化）',
+    colors: Object.values(DETERIORATION_META).map((meta) => meta.color),
+  },
+]
+
+export function ImportLabelsDialog({ isImporting, result, errorMessage, onImport, onClose }: Props) {
+  const [kind, setKind] = useState<LabelKind>('block_type')
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800">
+        <h2 className="text-lg font-medium">YOLOラベルを読み込む</h2>
+
+        {result === null ? (
+          <>
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+              このディレクトリの labels/ にあるYOLO形式のラベルファイルからBBoxを作成します。
+              既にBBoxがある画像はスキップされます。ラベルのクラス番号の意味を選択してください。
+            </p>
+
+            <div className="mt-4 flex flex-col gap-2">
+              {KIND_OPTIONS.map((option) => {
+                const selected = kind === option.kind
+                return (
+                  <button
+                    key={option.kind}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setKind(option.kind)}
+                    className={`rounded-lg border-2 px-3 py-2 text-left text-sm transition ${
+                      selected
+                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-950'
+                        : 'border-gray-200 hover:border-gray-300 dark:border-gray-700 dark:hover:border-gray-600'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 font-medium">
+                      {option.title}
+                      <span className="flex gap-1">
+                        {option.colors.map((color) => (
+                          <span
+                            key={color}
+                            className="h-2.5 w-2.5 rounded-full border border-white shadow-sm"
+                            style={{ backgroundColor: color }}
+                          />
+                        ))}
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">
+                      {option.description}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {errorMessage && <p className="mt-3 text-sm text-red-600">{errorMessage}</p>}
+
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded border border-gray-300 px-4 py-2 text-sm dark:border-gray-600"
+              >
+                キャンセル
+              </button>
+              <button
+                type="button"
+                onClick={() => onImport(kind)}
+                disabled={isImporting}
+                className="rounded bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-50"
+              >
+                {isImporting ? '読み込み中...' : '読み込む'}
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <dl className="mt-4 space-y-1.5 text-sm">
+              {[
+                ['読み込んだ画像', result.imported_images],
+                ['作成したBBox', result.created_boxes],
+                ['スキップ（BBoxあり）', result.skipped_existing],
+                ['ラベルファイルなし', result.missing_labels],
+                ['不正な行', result.invalid_lines],
+              ].map(([label, count]) => (
+                <div key={label} className="flex justify-between">
+                  <dt className="text-gray-600 dark:text-gray-300">{label}</dt>
+                  <dd className="tabular-nums font-medium">{count} 件</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6 flex justify-end">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded bg-blue-600 px-4 py-2 text-sm text-white"
+              >
+                閉じる
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
