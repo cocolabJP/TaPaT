@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { imageFileUrl } from '../../api/images'
+import { t } from '../../i18n'
 import type { ImageItem, ImageStatus } from '../../types/project'
 import { ImageStatusBadge, STATUS_LABEL } from '../ImageStatusBadge'
 
@@ -45,14 +46,14 @@ export function ImageGallery({ projectId, images, currentImageId }: Props) {
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
             }`}
           >
-            {target === 'all' ? '全て' : STATUS_LABEL[target]} {filterCount(target)}
+            {target === 'all' ? t.imageGallery.allFilter : STATUS_LABEL[target]} {filterCount(target)}
           </button>
         ))}
       </div>
 
       <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
         {visibleImages.length === 0 && (
-          <p className="p-2 text-xs text-gray-400 dark:text-gray-500">該当する画像がありません</p>
+          <p className="p-2 text-xs text-gray-400 dark:text-gray-500">{t.imageGallery.noMatchingImages}</p>
         )}
         {visibleImages.map((image) => (
           <Link

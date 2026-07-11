@@ -5,6 +5,9 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // 既存の TAPAT_* 環境変数の命名規則に合わせ、TAPAT_LOCALE をクライアントコードに公開する
+  // （Vite は既定で VITE_ プレフィックスの変数しか import.meta.env に公開しないため）。
+  envPrefix: ['VITE_', 'TAPAT_'],
   server: {
     proxy: {
       '/api': {

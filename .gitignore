@@ -12,7 +12,7 @@ dist/
 # 推論ロジック本体・モデルファイル（ダミー実装 detection.example.py / classify.example.py はGit管理下）
 backend/app/inference/detection.py
 backend/app/inference/classify.py
-backend/app/inference/models/
+backend/app/inference/models/*.pt
 
 # DBファイル本体（ディレクトリは.gitkeepで保持）
 backend/data/*.db
@@ -30,3 +30,6 @@ CLAUDE.md
 
 # 個人作業メモ
 _memo.md
+
+# 環境変数（TAPAT_* の実値，絶対パス等を含みうるためコミットしない）
+/.env

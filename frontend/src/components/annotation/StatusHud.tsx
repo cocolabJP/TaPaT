@@ -14,6 +14,8 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import { t } from '../../i18n'
+
 type Props = {
   imageIndex: number
   imageTotal: number
@@ -66,7 +68,7 @@ function SaveIndicator() {
     return (
       <span className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
         <Loader2 size={14} className="animate-spin" />
-        保存中…
+        {t.statusHud.saving}
       </span>
     )
   }
@@ -74,14 +76,14 @@ function SaveIndicator() {
     return (
       <span className="flex items-center gap-1 text-sm text-red-600">
         <AlertCircle size={14} />
-        保存に失敗しました
+        {t.statusHud.saveFailed}
       </span>
     )
   }
   return (
     <span className="flex items-center gap-1 text-sm text-gray-400 dark:text-gray-500">
       <Check size={14} />
-      保存済み
+      {t.statusHud.saved}
     </span>
   )
 }
@@ -117,7 +119,7 @@ export function StatusHud({
             <div className="h-2 rounded-full bg-green-600" style={{ width: `${donePercentage}%` }} />
           </div>
           <span className="text-xs tabular-nums text-gray-500 dark:text-gray-400">
-            {doneCount} 完了
+            {t.statusHud.doneCount(doneCount)}
           </span>
         </div>
       </div>
@@ -132,7 +134,7 @@ export function StatusHud({
         </span>
         <button type="button" onClick={onResetView} className={BUTTON_CLASS}>
           <RotateCcw size={14} />
-          リセット
+          {t.statusHud.reset}
         </button>
         <button
           type="button"
@@ -142,12 +144,12 @@ export function StatusHud({
           }`}
         >
           <Search size={14} />
-          ルーペ
+          {t.statusHud.loupe}
         </button>
         <button
           type="button"
           onClick={onToggleBoxesVisible}
-          aria-label={boxesVisible ? 'BBoxを非表示' : 'BBoxを表示'}
+          aria-label={boxesVisible ? t.statusHud.hideBoxes : t.statusHud.showBoxes}
           className={`flex items-center gap-1 rounded border px-2 py-1 text-sm ${
             boxesVisible ? 'border-gray-300 dark:border-gray-600' : 'border-blue-500 text-blue-600'
           }`}
@@ -163,11 +165,11 @@ export function StatusHud({
 
         <button type="button" onClick={onUndo} disabled={!canUndo} className={BUTTON_CLASS}>
           <Undo2 size={14} />
-          元に戻す
+          {t.statusHud.undo}
         </button>
         <button type="button" onClick={onRedo} disabled={!canRedo} className={BUTTON_CLASS}>
           <Redo2 size={14} />
-          やり直す
+          {t.statusHud.redo}
         </button>
 
         <span className="h-5 w-px bg-gray-200 dark:bg-gray-700" />
@@ -182,13 +184,18 @@ export function StatusHud({
           }`}
         >
           <CheckCircle2 size={14} />
-          {isDone ? '完了済み' : '完了'}
+          {isDone ? t.statusHud.completed : t.statusHud.complete}
           {!isDone && (
             <kbd className="rounded bg-green-700 px-1 text-[10px] font-normal text-green-100">Enter</kbd>
           )}
         </button>
 
-        <button type="button" onClick={onShowHelp} aria-label="ショートカット一覧" className={BUTTON_CLASS}>
+        <button
+          type="button"
+          onClick={onShowHelp}
+          aria-label={t.statusHud.shortcutsAriaLabel}
+          className={BUTTON_CLASS}
+        >
           <CircleHelp size={14} />
         </button>
       </div>

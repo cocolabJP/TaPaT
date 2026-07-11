@@ -6,6 +6,7 @@ import { AutoAnnotationDialog } from '../components/AutoAnnotationDialog'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { Header } from '../components/Header'
 import { ImportLabelsDialog } from '../components/ImportLabelsDialog'
+import { t } from '../i18n'
 import {
   useAddStoragePath,
   useApplyRescan,
@@ -100,22 +101,22 @@ export function ProjectSettingsPage() {
           breadcrumbs={[
             { label: 'Projects', to: '/' },
             { label: project.name, to: `/projects/${projectId}` },
-            { label: '設定' },
+            { label: t.projectSettingsPage.settings },
           ]}
         />
       )}
 
       <div className="mx-auto max-w-lg p-6">
-        {isLoading && <p className="text-gray-500">読み込み中...</p>}
+        {isLoading && <p className="text-gray-500">{t.common.loading}</p>}
         {isError && <p className="text-red-600">{error.message}</p>}
 
         {project && (
           <>
-            <h1 className="text-2xl font-medium">プロジェクト設定</h1>
+            <h1 className="text-2xl font-medium">{t.projectSettingsPage.title}</h1>
 
             <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
               <label className="flex flex-col gap-1 text-sm">
-                プロジェクト名
+                {t.projectSettingsPage.projectName}
                 <input
                   className="rounded border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-900"
                   value={name}
@@ -125,7 +126,7 @@ export function ProjectSettingsPage() {
               </label>
 
               <label className="flex flex-col gap-1 text-sm">
-                説明
+                {t.projectSettingsPage.description}
                 <textarea
                   className="rounded border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-900"
                   value={description}
@@ -141,12 +142,12 @@ export function ProjectSettingsPage() {
                 disabled={updateProject.isPending}
                 className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
               >
-                {updateProject.isPending ? '保存中...' : '保存'}
+                {updateProject.isPending ? t.projectSettingsPage.saving : t.projectSettingsPage.save}
               </button>
             </form>
 
             <div className="mt-10 border-t border-gray-200 pt-6 dark:border-gray-700">
-              <h2 className="text-sm font-medium">ストレージディレクトリ</h2>
+              <h2 className="text-sm font-medium">{t.projectSettingsPage.storageDirectories}</h2>
 
               <ul className="mt-3 flex flex-col gap-2">
                 {project.storage_paths.map((storagePath) => (
@@ -159,7 +160,7 @@ export function ProjectSettingsPage() {
                       type="button"
                       onClick={() => handleRescanClick(storagePath.id)}
                       disabled={previewRescan.isPending}
-                      aria-label="再スキャン"
+                      aria-label={t.projectSettingsPage.rescanAriaLabel}
                       className="flex items-center gap-1 rounded p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
                     >
                       <RefreshCw size={16} />
@@ -167,7 +168,7 @@ export function ProjectSettingsPage() {
                     <button
                       type="button"
                       onClick={() => handleImportClick(storagePath.id)}
-                      aria-label="ラベル読み込み"
+                      aria-label={t.projectSettingsPage.importLabelsAriaLabel}
                       className="flex items-center gap-1 rounded p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
                     >
                       <FileInput size={16} />
@@ -175,7 +176,7 @@ export function ProjectSettingsPage() {
                     <button
                       type="button"
                       onClick={() => setAutoAnnotateStoragePathId(storagePath.id)}
-                      aria-label="自動アノテーション"
+                      aria-label={t.projectSettingsPage.autoAnnotationAriaLabel}
                       className="flex items-center gap-1 rounded p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
                     >
                       <Sparkles size={16} />
@@ -183,7 +184,7 @@ export function ProjectSettingsPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteStorageTarget(storagePath.id)}
-                      aria-label="登録解除"
+                      aria-label={t.projectSettingsPage.unregisterAriaLabel}
                       className="flex items-center gap-1 rounded p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
                     >
                       <Trash2 size={16} />
@@ -191,7 +192,7 @@ export function ProjectSettingsPage() {
                   </li>
                 ))}
                 {project.storage_paths.length === 0 && (
-                  <li className="text-sm text-gray-500">登録済みのディレクトリはありません。</li>
+                  <li className="text-sm text-gray-500">{t.projectSettingsPage.noDirectoriesRegistered}</li>
                 )}
               </ul>
 
@@ -200,7 +201,7 @@ export function ProjectSettingsPage() {
                   className="min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900"
                   value={newPath}
                   onChange={(e) => setNewPath(e.target.value)}
-                  placeholder="/path/to/project"
+                  placeholder={t.projectSettingsPage.folderPathPlaceholder}
                   required
                 />
                 <button
@@ -208,7 +209,7 @@ export function ProjectSettingsPage() {
                   disabled={addStoragePath.isPending}
                   className="rounded border border-gray-300 px-3 py-2 text-sm disabled:opacity-50 dark:border-gray-600"
                 >
-                  {addStoragePath.isPending ? '追加中...' : '追加'}
+                  {addStoragePath.isPending ? t.projectSettingsPage.adding : t.projectSettingsPage.add}
                 </button>
               </form>
               {addStoragePath.isError && (
@@ -217,23 +218,23 @@ export function ProjectSettingsPage() {
             </div>
 
             <div className="mt-10 border-t border-gray-200 pt-6 dark:border-gray-700">
-              <h2 className="text-sm font-medium text-red-600">危険な操作</h2>
+              <h2 className="text-sm font-medium text-red-600">{t.projectSettingsPage.dangerZoneTitle}</h2>
               <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                プロジェクトを削除すると，登録済みの画像・BBox情報が全て削除されます（元の画像ファイルは削除されません）。
+                {t.projectSettingsPage.deleteProjectDescription}
               </p>
               <button
                 type="button"
                 onClick={() => setConfirmingDelete(true)}
                 className="mt-3 rounded border border-red-600 px-4 py-2 text-sm text-red-600"
               >
-                プロジェクトを削除
+                {t.projectSettingsPage.deleteProjectButton}
               </button>
             </div>
 
             {isConfirmingDelete && (
               <ConfirmDialog
-                title="プロジェクトを削除しますか？"
-                message={`「${project.name}」を削除します。この操作は取り消せません。`}
+                title={t.projectSettingsPage.confirmDeleteProjectTitle}
+                message={t.projectSettingsPage.confirmDeleteProjectMessage(project.name)}
                 isConfirming={deleteProject.isPending}
                 onConfirm={handleDelete}
                 onCancel={() => setConfirmingDelete(false)}
@@ -242,9 +243,12 @@ export function ProjectSettingsPage() {
 
             {rescanTarget && (
               <ConfirmDialog
-                title="再スキャンを反映しますか？"
-                message={`追加: ${rescanTarget.preview.added.length}件，削除: ${rescanTarget.preview.removed.length}件（削除される画像はBBox情報も含めて失われます）。`}
-                confirmLabel="反映"
+                title={t.projectSettingsPage.confirmRescanTitle}
+                message={t.projectSettingsPage.confirmRescanMessage(
+                  rescanTarget.preview.added.length,
+                  rescanTarget.preview.removed.length,
+                )}
+                confirmLabel={t.projectSettingsPage.confirmRescanApply}
                 isConfirming={applyRescan.isPending}
                 onConfirm={handleRescanConfirm}
                 onCancel={() => setRescanTarget(null)}
@@ -274,8 +278,8 @@ export function ProjectSettingsPage() {
 
             {deleteStorageTarget !== null && (
               <ConfirmDialog
-                title="ディレクトリの登録を解除しますか？"
-                message="このディレクトリの登録を解除します。紐づく画像・BBox情報も削除されます（元の画像ファイルは削除されません）。"
+                title={t.projectSettingsPage.confirmUnregisterTitle}
+                message={t.projectSettingsPage.confirmUnregisterMessage}
                 isConfirming={deleteStoragePath.isPending}
                 onConfirm={() =>
                   deleteStoragePath.mutate(deleteStorageTarget, {

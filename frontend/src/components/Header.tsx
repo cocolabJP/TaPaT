@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
+import { t } from '../i18n'
+
 export type BreadcrumbItem = {
   label: string
   to?: string
@@ -19,7 +21,7 @@ export function Header({ breadcrumbs, rightAction }: Props) {
       </Link>
 
       <nav
-        aria-label="パンくずリスト"
+        aria-label={t.header.breadcrumbsAriaLabel}
         className="ml-4 min-w-0 flex-1 truncate text-sm text-gray-500 dark:text-gray-400"
       >
         {breadcrumbs.map((item, index) => (

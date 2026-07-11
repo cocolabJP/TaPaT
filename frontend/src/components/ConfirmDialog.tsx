@@ -1,3 +1,5 @@
+import { t } from '../i18n'
+
 type Props = {
   title: string
   message: string
@@ -10,7 +12,7 @@ type Props = {
 export function ConfirmDialog({
   title,
   message,
-  confirmLabel = '削除',
+  confirmLabel = t.confirmDialog.defaultConfirmLabel,
   isConfirming = false,
   onConfirm,
   onCancel,
@@ -27,7 +29,7 @@ export function ConfirmDialog({
             onClick={onCancel}
             className="rounded border border-gray-300 px-4 py-2 text-sm dark:border-gray-600"
           >
-            キャンセル
+            {t.common.cancel}
           </button>
           <button
             type="button"
@@ -35,7 +37,7 @@ export function ConfirmDialog({
             disabled={isConfirming}
             className="rounded bg-red-600 px-4 py-2 text-sm text-white disabled:opacity-50"
           >
-            {isConfirming ? '削除中...' : confirmLabel}
+            {isConfirming ? t.confirmDialog.deleting : confirmLabel}
           </button>
         </div>
       </div>

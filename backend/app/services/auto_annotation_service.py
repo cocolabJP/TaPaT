@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import threading
 from datetime import datetime, timezone
@@ -16,6 +17,21 @@ from app.repositories import annotation_job_repo, box_repo, image_repo, project_
 JobKind = Literal["detect", "classify"]
 DetectFn = Callable[[np.ndarray], list[tuple[float, float, float, float]]]
 ClassifyFn = Callable[[Image.Image, list[tuple[float, float, float, float]]], list[int]]
+
+# UIに直接表示される数少ないバックエンド発のメッセージ。TAPAT_LOCALE（フロントの
+# import.meta.env.TAPAT_LOCALE と同じ環境変数）に合わせて日英を切り替える。
+_DETECT_LOAD_FAILED = {
+    "ja": "検出ロジックの読み込みに失敗しました",
+    "en": "Failed to load the detection logic",
+}
+_CLASSIFY_LOAD_FAILED = {
+    "ja": "種別分類ロジックの読み込みに失敗しました",
+    "en": "Failed to load the classification logic",
+}
+
+
+def _locale() -> str:
+    return "en" if os.environ.get("TAPAT_LOCALE") == "en" else "ja"
 
 
 def _connection_db_path(conn: sqlite3.Connection) -> str:
@@ -117,7 +133,7 @@ def _run_detect(conn: sqlite3.Connection, job_id: int, image_ids: list[int], det
         try:
             from app.inference.detection import detect_boxes as detect_fn
         except Exception as e:
-            _fail_job(conn, job_id, f"検出ロジックの読み込みに失敗しました: {e}")
+            _fail_job(conn, job_id, f"{_DETECT_LOAD_FAILED[_locale()]}: {e}")
             return
 
     _set_status(conn, job_id, "running")
@@ -170,7 +186,7 @@ def _run_classify(
         try:
             from app.inference.classify import classify_block_types as classify_fn
         except Exception as e:
-            _fail_job(conn, job_id, f"種別分類ロジックの読み込みに失敗しました: {e}")
+            _fail_job(conn, job_id, f"{_CLASSIFY_LOAD_FAILED[_locale()]}: {e}")
             return
 
     _set_status(conn, job_id, "running")

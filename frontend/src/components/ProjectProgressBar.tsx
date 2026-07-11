@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import type { ImageItem } from '../types/project'
 
 type Props = {
@@ -18,7 +19,7 @@ export function ProjectProgressBar({ images }: Props) {
         />
       </div>
       <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        {done} / {total} 完了
+        {t.projectProgress.doneOfTotal(done, total)}
       </p>
     </div>
   )

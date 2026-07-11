@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 
+import { t } from '../../i18n'
 import { DETERIORATION_META, DETERIORATION_ORDER } from '../../lib/labels'
 import type { Deterioration } from '../../types/box'
 
@@ -11,7 +12,7 @@ type Props = {
 export function DeteriorationPanel({ value, onToggle }: Props) {
   return (
     <fieldset>
-      <legend className="text-sm font-medium">劣化</legend>
+      <legend className="text-sm font-medium">{t.deteriorationPanel.legend}</legend>
       <div className="mt-2 flex flex-col gap-1.5">
         {DETERIORATION_ORDER.map((label) => {
           const meta = DETERIORATION_META[label]

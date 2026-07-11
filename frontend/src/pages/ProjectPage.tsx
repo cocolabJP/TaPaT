@@ -9,6 +9,7 @@ import { Header } from '../components/Header'
 import { ImageStatusBadge, STATUS_LABEL } from '../components/ImageStatusBadge'
 import { ProjectBoxStats } from '../components/ProjectBoxStats'
 import { ProjectProgressBar } from '../components/ProjectProgressBar'
+import { t } from '../i18n'
 import { useBulkDeleteImages, useExportImages, useProject } from '../hooks/useProjects'
 import { groupByDirectory, sortImages, type ImageSortKey } from '../lib/imageTable'
 import type { ImageItem, ImageStatus } from '../types/project'
@@ -18,8 +19,8 @@ type StatusFilter = 'all' | ImageStatus
 const STATUS_FILTERS: StatusFilter[] = ['all', 'unannotated', 'in_progress', 'done']
 
 const SORT_OPTIONS: { key: ImageSortKey; label: string }[] = [
-  { key: 'directory', label: 'ディレクトリ順' },
-  { key: 'filename', label: 'ファイル名順' },
+  { key: 'directory', label: t.projectPage.sortByDirectory },
+  { key: 'filename', label: t.projectPage.sortByFilename },
 ]
 
 export function ProjectPage() {
@@ -112,7 +113,7 @@ export function ProjectPage() {
         <td className="py-2 pr-2" onClick={(e) => e.stopPropagation()}>
           <input
             type="checkbox"
-            aria-label={`${image.filename}を選択`}
+            aria-label={t.projectPage.selectImageAriaLabel(image.filename)}
             checked={selectedIds.has(image.id)}
             onChange={(e) => setSelected([image.id], e.target.checked)}
           />
@@ -146,14 +147,14 @@ export function ProjectPage() {
               className="flex items-center gap-1 rounded border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-600"
             >
               <Settings size={14} />
-              <span className="hidden sm:inline">設定</span>
+              <span className="hidden sm:inline">{t.projectPage.settings}</span>
             </Link>
           }
         />
       )}
 
       <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col p-6">
-        {isLoading && <p className="text-gray-500">読み込み中...</p>}
+        {isLoading && <p className="text-gray-500">{t.common.loading}</p>}
         {isError && <p className="text-red-600">{error.message}</p>}
 
         {project && (
@@ -175,14 +176,14 @@ export function ProjectPage() {
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
               <select
-                aria-label="ディレクトリで絞り込み"
+                aria-label={t.projectPage.filterByDirectoryAriaLabel}
                 value={directoryFilter === 'all' ? 'all' : String(directoryFilter)}
                 onChange={(e) =>
                   setDirectoryFilter(e.target.value === 'all' ? 'all' : Number(e.target.value))
                 }
                 className="max-w-60 rounded border border-gray-300 px-2 py-1.5 dark:border-gray-600 dark:bg-gray-900"
               >
-                <option value="all">全ディレクトリ</option>
+                <option value="all">{t.projectPage.allDirectories}</option>
                 {project.storage_paths.map((sp) => (
                   <option key={sp.id} value={sp.id}>
                     {sp.path}
@@ -202,7 +203,7 @@ export function ProjectPage() {
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
                     }`}
                   >
-                    {target === 'all' ? '全て' : STATUS_LABEL[target]} {statusCount(target)}
+                    {target === 'all' ? t.projectPage.allFilter : STATUS_LABEL[target]} {statusCount(target)}
                   </button>
                 ))}
               </div>
@@ -227,14 +228,16 @@ export function ProjectPage() {
               <div className="ml-auto flex h-8 items-center">
                 {selectedIds.size > 0 && (
                   <>
-                    <span className="mr-3 text-gray-600 dark:text-gray-300">{selectedIds.size}件選択中</span>
+                    <span className="mr-3 text-gray-600 dark:text-gray-300">
+                      {t.projectPage.selectedCount(selectedIds.size)}
+                    </span>
                     <button
                       type="button"
                       onClick={() => setIsAutoAnnotating(true)}
                       className="mr-2 flex items-center gap-1 rounded border border-gray-300 px-3 py-1.5 dark:border-gray-600"
                     >
                       <Sparkles size={14} />
-                      自動アノテーション
+                      {t.projectPage.autoAnnotation}
                     </button>
                     <button
                       type="button"
@@ -243,7 +246,7 @@ export function ProjectPage() {
                       className="mr-2 flex items-center gap-1 rounded border border-gray-300 px-3 py-1.5 dark:border-gray-600"
                     >
                       <Download size={14} />
-                      {exportImages.isPending ? 'エクスポート中...' : 'エクスポート'}
+                      {exportImages.isPending ? t.projectPage.exporting : t.projectPage.export}
                     </button>
                     <button
                       type="button"
@@ -251,7 +254,7 @@ export function ProjectPage() {
                       className="flex items-center gap-1 rounded border border-red-600 px-3 py-1.5 text-red-600"
                     >
                       <Trash2 size={14} />
-                      削除
+                      {t.projectPage.delete}
                     </button>
                   </>
                 )}
@@ -260,7 +263,7 @@ export function ProjectPage() {
 
             {visibleImages.length === 0 ? (
               <p className="mt-4 text-gray-500">
-                {project.images.length === 0 ? '画像がまだありません。' : '条件に一致する画像がありません。'}
+                {project.images.length === 0 ? t.projectPage.noImages : t.projectPage.noMatchingImages}
               </p>
             ) : (
               <div className="mt-2 min-h-0 flex-1 overflow-auto">
@@ -270,7 +273,7 @@ export function ProjectPage() {
                       <th className="w-10 py-2 pr-2">
                         <input
                           type="checkbox"
-                          aria-label="すべて選択"
+                          aria-label={t.projectPage.selectAllAriaLabel}
                           checked={allSelected}
                           onChange={(e) =>
                             setSelected(
@@ -280,10 +283,10 @@ export function ProjectPage() {
                           }
                         />
                       </th>
-                      <th className="w-20 py-2 pr-2 font-medium">サムネイル</th>
-                      <th className="py-2 pr-2 font-medium">ディレクトリ</th>
-                      <th className="py-2 pr-2 font-medium">ファイル名</th>
-                      <th className="w-24 py-2 font-medium">ステータス</th>
+                      <th className="w-20 py-2 pr-2 font-medium">{t.projectPage.thumbnail}</th>
+                      <th className="py-2 pr-2 font-medium">{t.projectPage.directory}</th>
+                      <th className="py-2 pr-2 font-medium">{t.projectPage.filename}</th>
+                      <th className="w-24 py-2 font-medium">{t.projectPage.statusColumn}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -299,7 +302,7 @@ export function ProjectPage() {
                               <td className="py-1.5 pr-2">
                                 <input
                                   type="checkbox"
-                                  aria-label="ディレクトリ内をすべて選択"
+                                  aria-label={t.projectPage.selectAllInDirectoryAriaLabel}
                                   checked={selectedCount === groupIds.length}
                                   ref={(el) => {
                                     if (el) el.indeterminate = selectedCount > 0 && selectedCount < groupIds.length
@@ -312,7 +315,9 @@ export function ProjectPage() {
                                   <div className="overflow-x-auto whitespace-nowrap text-xs font-medium text-gray-600 dark:text-gray-300">
                                     {storagePathsById.get(group.storagePathId)?.path}
                                   </div>
-                                  <span className="shrink-0 text-xs text-gray-400">{groupIds.length}件</span>
+                                  <span className="shrink-0 text-xs text-gray-400">
+                                    {t.projectPage.groupImageCount(groupIds.length)}
+                                  </span>
                                 </div>
                               </td>
                             </tr>,
@@ -333,8 +338,8 @@ export function ProjectPage() {
 
         {isConfirmingDelete && (
           <ConfirmDialog
-            title="選択した画像を削除しますか？"
-            message={`${selectedIds.size}件の画像を削除します。BBox情報も含めて失われます（元の画像ファイルは削除されません）。`}
+            title={t.projectPage.confirmDeleteTitle}
+            message={t.projectPage.confirmDeleteMessage(selectedIds.size)}
             isConfirming={bulkDeleteImages.isPending}
             onConfirm={handleBulkDelete}
             onCancel={() => setConfirmingDelete(false)}

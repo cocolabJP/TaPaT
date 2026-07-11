@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { t } from '../i18n'
 import { DETERIORATION_META, TYPE_META } from '../lib/labels'
 import type { LabelImportResult, LabelKind } from '../types/project'
 
@@ -14,15 +15,14 @@ type Props = {
 const KIND_OPTIONS: { kind: LabelKind; title: string; description: string; colors: string[] }[] = [
   {
     kind: 'block_type',
-    title: '種別ラベル',
-    description: 'クラス番号を 0=guiding, 1=warning として読み込む（劣化は「正常」で初期化）',
+    title: t.importLabelsDialog.blockTypeTitle,
+    description: t.importLabelsDialog.blockTypeDescription,
     colors: Object.values(TYPE_META).map((meta) => meta.color),
   },
   {
     kind: 'deterioration',
-    title: '劣化ラベル',
-    description:
-      'クラス番号を 0=cracked〜5=worn-out として読み込む（種別は guiding で初期化）',
+    title: t.importLabelsDialog.deteriorationTitle,
+    description: t.importLabelsDialog.deteriorationDescription,
     colors: Object.values(DETERIORATION_META).map((meta) => meta.color),
   },
 ]
@@ -33,14 +33,11 @@ export function ImportLabelsDialog({ isImporting, result, errorMessage, onImport
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800">
-        <h2 className="text-lg font-medium">YOLOラベルを読み込む</h2>
+        <h2 className="text-lg font-medium">{t.importLabelsDialog.title}</h2>
 
         {result === null ? (
           <>
-            <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-              このディレクトリの labels/ にあるYOLO形式のラベルファイルからBBoxを作成します。
-              既にBBoxがある画像はスキップされます。ラベルのクラス番号の意味を選択してください。
-            </p>
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{t.importLabelsDialog.description}</p>
 
             <div className="mt-4 flex flex-col gap-2">
               {KIND_OPTIONS.map((option) => {
@@ -85,7 +82,7 @@ export function ImportLabelsDialog({ isImporting, result, errorMessage, onImport
                 onClick={onClose}
                 className="rounded border border-gray-300 px-4 py-2 text-sm dark:border-gray-600"
               >
-                キャンセル
+                {t.importLabelsDialog.cancel}
               </button>
               <button
                 type="button"
@@ -93,7 +90,7 @@ export function ImportLabelsDialog({ isImporting, result, errorMessage, onImport
                 disabled={isImporting}
                 className="rounded bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-50"
               >
-                {isImporting ? '読み込み中...' : '読み込む'}
+                {isImporting ? t.importLabelsDialog.importing : t.importLabelsDialog.import}
               </button>
             </div>
           </>
@@ -101,15 +98,15 @@ export function ImportLabelsDialog({ isImporting, result, errorMessage, onImport
           <>
             <dl className="mt-4 space-y-1.5 text-sm">
               {[
-                ['読み込んだ画像', result.imported_images],
-                ['作成したBBox', result.created_boxes],
-                ['スキップ（BBoxあり）', result.skipped_existing],
-                ['ラベルファイルなし', result.missing_labels],
-                ['不正な行', result.invalid_lines],
+                [t.importLabelsDialog.resultImagesImported, result.imported_images],
+                [t.importLabelsDialog.resultBoxesCreated, result.created_boxes],
+                [t.importLabelsDialog.resultSkippedExisting, result.skipped_existing],
+                [t.importLabelsDialog.resultMissingLabels, result.missing_labels],
+                [t.importLabelsDialog.resultInvalidLines, result.invalid_lines],
               ].map(([label, count]) => (
                 <div key={label} className="flex justify-between">
                   <dt className="text-gray-600 dark:text-gray-300">{label}</dt>
-                  <dd className="tabular-nums font-medium">{count} 件</dd>
+                  <dd className="tabular-nums font-medium">{t.common.countUnit(count as number)}</dd>
                 </div>
               ))}
             </dl>
@@ -120,7 +117,7 @@ export function ImportLabelsDialog({ isImporting, result, errorMessage, onImport
                 onClick={onClose}
                 className="rounded bg-blue-600 px-4 py-2 text-sm text-white"
               >
-                閉じる
+                {t.importLabelsDialog.close}
               </button>
             </div>
           </>

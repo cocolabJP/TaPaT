@@ -1,3 +1,4 @@
+import { t } from '../../i18n'
 import { TYPE_META } from '../../lib/labels'
 import type { BlockType } from '../../types/box'
 
@@ -31,7 +32,7 @@ function TypePictogram({ type, color }: { type: BlockType; color: string }) {
 export function TypePanel({ value, onChange }: Props) {
   return (
     <fieldset>
-      <legend className="text-sm font-medium">種別</legend>
+      <legend className="text-sm font-medium">{t.typePanel.legend}</legend>
       <div className="mt-2 flex flex-col gap-2">
         {OPTIONS.map((type) => {
           const meta = TYPE_META[type]

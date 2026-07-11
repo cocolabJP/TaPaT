@@ -2,6 +2,7 @@ import { ScanSearch, Tags } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 
+import { t } from '../i18n'
 import { useAutoAnnotateImages, useAutoAnnotateStoragePath, useAnnotationJob } from '../hooks/useProjects'
 import type { AnnotationJobKind, AnnotationJobStatus } from '../types/project'
 
@@ -19,20 +20,23 @@ const KIND_OPTIONS: { kind: AnnotationJobKind; icon: typeof ScanSearch; title: s
   {
     kind: 'detect',
     icon: ScanSearch,
-    title: '検出',
-    description: '新しいBBoxを検出して追加する（既にBBoxがある画像はスキップ）',
+    title: t.autoAnnotationDialog.detectTitle,
+    description: t.autoAnnotationDialog.detectDescription,
   },
   {
     kind: 'classify',
     icon: Tags,
-    title: '種別分類',
-    description: '既存BBoxの種別（線状/点状）を分類する（完了済みの画像はスキップ）',
+    title: t.autoAnnotationDialog.classifyTitle,
+    description: t.autoAnnotationDialog.classifyDescription,
   },
 ]
 
 const RESULT_LABELS: Record<AnnotationJobKind, { count: string; skipped: string }> = {
-  detect: { count: '作成したBBox', skipped: 'スキップ（BBoxあり）' },
-  classify: { count: '更新したBBox', skipped: 'スキップ（完了済み）' },
+  detect: { count: t.autoAnnotationDialog.detectResultCount, skipped: t.autoAnnotationDialog.detectResultSkipped },
+  classify: {
+    count: t.autoAnnotationDialog.classifyResultCount,
+    skipped: t.autoAnnotationDialog.classifyResultSkipped,
+  },
 }
 
 export function AutoAnnotationDialog({ projectId, target, onClose }: Props) {
@@ -76,7 +80,7 @@ export function AutoAnnotationDialog({ projectId, target, onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <div className="w-full max-w-sm rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800">
-        <h2 className="text-lg font-medium">自動アノテーション</h2>
+        <h2 className="text-lg font-medium">{t.autoAnnotationDialog.title}</h2>
 
         {jobId === null ? (
           <>
@@ -116,7 +120,7 @@ export function AutoAnnotationDialog({ projectId, target, onClose }: Props) {
                 onClick={onClose}
                 className="rounded border border-gray-300 px-4 py-2 text-sm dark:border-gray-600"
               >
-                キャンセル
+                {t.autoAnnotationDialog.cancel}
               </button>
               <button
                 type="button"
@@ -124,7 +128,7 @@ export function AutoAnnotationDialog({ projectId, target, onClose }: Props) {
                 disabled={isStarting}
                 className="rounded bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-50"
               >
-                {isStarting ? '開始中...' : '実行'}
+                {isStarting ? t.autoAnnotationDialog.starting : t.autoAnnotationDialog.run}
               </button>
             </div>
           </>
@@ -144,7 +148,7 @@ export function AutoAnnotationDialog({ projectId, target, onClose }: Props) {
                     />
                   </div>
                   <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    {job.processed_images} / {job.total_images} 枚処理済み
+                    {t.autoAnnotationDialog.imagesProcessed(job.processed_images, job.total_images)}
                   </p>
                 </div>
 
@@ -155,13 +159,15 @@ export function AutoAnnotationDialog({ projectId, target, onClose }: Props) {
                   ].map(([label, count]) => (
                     <div key={label} className="flex justify-between">
                       <dt className="text-gray-600 dark:text-gray-300">{label}</dt>
-                      <dd className="tabular-nums font-medium">{count} 件</dd>
+                      <dd className="tabular-nums font-medium">{t.common.countUnit(count as number)}</dd>
                     </div>
                   ))}
                 </dl>
 
                 {job.status === 'failed' && (
-                  <p className="mt-3 text-sm text-red-600">{job.error_message ?? '処理に失敗しました。'}</p>
+                  <p className="mt-3 text-sm text-red-600">
+                    {job.error_message ?? t.autoAnnotationDialog.processingFailed}
+                  </p>
                 )}
               </>
             )}
@@ -173,7 +179,7 @@ export function AutoAnnotationDialog({ projectId, target, onClose }: Props) {
                 disabled={!isFinished}
                 className="rounded bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-50"
               >
-                {isFinished ? '閉じる' : '実行中...'}
+                {isFinished ? t.autoAnnotationDialog.close : t.autoAnnotationDialog.running}
               </button>
             </div>
           </>

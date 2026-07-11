@@ -1,9 +1,10 @@
+import { t } from '../i18n'
 import type { ImageStatus } from '../types/project'
 
 export const STATUS_LABEL: Record<ImageStatus, string> = {
-  unannotated: '未着手',
-  in_progress: '作業中',
-  done: '完了',
+  unannotated: t.status.unannotated,
+  in_progress: t.status.inProgress,
+  done: t.status.done,
 }
 
 const STATUS_CLASS: Record<ImageStatus, string> = {

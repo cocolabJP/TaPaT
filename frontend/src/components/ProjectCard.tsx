@@ -1,6 +1,7 @@
 import { Settings } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 
+import { t } from '../i18n'
 import type { Project } from '../types/project'
 
 type Props = {
@@ -38,7 +39,7 @@ export function ProjectCard({ project }: Props) {
         <h2 className="min-w-0 truncate text-lg font-medium">{project.name}</h2>
         <button
           type="button"
-          aria-label="プロジェクト設定"
+          aria-label={t.projectCard.settingsAriaLabel}
           onClick={(e) => {
             e.preventDefault()
             e.stopPropagation()

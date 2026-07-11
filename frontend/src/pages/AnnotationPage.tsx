@@ -9,6 +9,7 @@ import { ImageGallery } from '../components/annotation/ImageGallery'
 import { ShortcutHelpOverlay } from '../components/annotation/ShortcutHelpOverlay'
 import { StatusHud } from '../components/annotation/StatusHud'
 import { TypePanel } from '../components/annotation/TypePanel'
+import { t } from '../i18n'
 import { useAnnotationState } from '../hooks/useAnnotationState'
 import { useBoxes, useUpdateImageStatus } from '../hooks/useBoxes'
 import { useProject } from '../hooks/useProjects'
@@ -106,7 +107,7 @@ export function AnnotationPage() {
   }, [project, imageIdNum, projectIdNum, navigate, isHelpOpen, completeAndAdvance])
 
   if (isProjectLoading || isBoxesLoading) {
-    return <p className="p-6 text-gray-500">読み込み中...</p>
+    return <p className="p-6 text-gray-500">{t.common.loading}</p>
   }
 
   if (isProjectError) {
@@ -118,7 +119,7 @@ export function AnnotationPage() {
   }
 
   if (!project || !currentImage) {
-    return <p className="p-6 text-red-600">画像が見つかりません。</p>
+    return <p className="p-6 text-red-600">{t.annotationPage.imageNotFound}</p>
   }
 
   const imageIndex = project.images.findIndex((image) => image.id === imageIdNum)

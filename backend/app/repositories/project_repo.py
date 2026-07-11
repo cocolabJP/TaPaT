@@ -37,6 +37,7 @@ def delete_project(conn: sqlite3.Connection, project_id: int) -> None:
     )
     conn.execute("DELETE FROM images WHERE project_id = ?", (project_id,))
     conn.execute("DELETE FROM storage_paths WHERE project_id = ?", (project_id,))
+    conn.execute("DELETE FROM annotation_jobs WHERE project_id = ?", (project_id,))
     conn.execute("DELETE FROM projects WHERE id = ?", (project_id,))
 
 
