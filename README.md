@@ -64,3 +64,17 @@ cd frontend && pnpm test -- --run && pnpm exec tsc -b
 ## ライセンス
 
 このツールはMITライセンスに基づいて提供されています。
+
+## 引用
+
+このツールを引用する際は、参考文献に以下の情報を追加してください。
+
+```text
+@misc{bib:TaPaT,
+  title={{TaPaT}: Tactile Paving Annotation Tool},
+  author={Yuto Matsuda},
+  url={https://github.com/cocolabJP/TaPaT},
+  note={version 1.0.0},
+  year={2026}
+}
+```
