@@ -52,7 +52,7 @@ Starts the frontend (http://localhost:5173 ) and the backend (http://127.0.0.1:8
 2. Register the absolute path of an image folder to the project. The registered folder must contain an `images/` subdirectory; the images directly inside it (`.jpg` / `.jpeg` / `.png`) are imported as annotation targets.
 3. From the project screen, select an image and, on the annotation screen, draw BBoxes and assign type (guiding/warning) and deterioration labels (the shortcut list is available from the bottom right of the annotation screen).
 4. As needed, run auto annotation (BBox detection/type classification via the inference model) or import YOLO-format labels from the project settings screen or the project screen.
-5. Annotation results can be exported in TaPaD format from the project screen.
+5. Annotation results can be exported in [TaPaD format](https://doi.org/10.5281/zenodo.21307201) from the project screen.
 
 ## Tests
 
